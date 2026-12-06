@@ -1,27 +1,27 @@
 const slides = [
   {
-    src: './assets/recuerdo-01.webp',
-    alt: 'Dos personas recorren juntas un sendero junto al mar',
-    title: 'Aventuras sin prisa',
-    label: 'MOMENTOS',
+    src: './assets/album-01.jpg',
+    alt: 'Papá comparte un momento divertido en un restaurante',
+    title: 'Una sonrisa que contagia',
+    label: 'ASÍ ERES TÚ',
   },
   {
-    src: './assets/recuerdo-02.webp',
-    alt: 'Manos decoran juntas un pastel casero',
-    title: 'El ingrediente secreto',
+    src: './assets/album-02.jpg',
+    alt: 'Papá posa junto a su hijo en una ceremonia de graduación',
+    title: 'Un orgullo compartido',
+    label: 'ORGULLO',
+  },
+  {
+    src: './assets/album-03.jpg',
+    alt: 'Papá disfruta una salida al cine con sus hijos',
+    title: 'Una salida en familia',
+    label: 'EN FAMILIA',
+  },
+  {
+    src: './assets/album-04.jpg',
+    alt: 'Papá comparte una celebración familiar alrededor de la mesa',
+    title: 'La alegría de estar juntos',
     label: 'EN CASA',
-  },
-  {
-    src: './assets/recuerdo-03.webp',
-    alt: 'Una guitarra junto a una ventana soleada',
-    title: 'Historias que suenan a hogar',
-    label: 'TUS HISTORIAS',
-  },
-  {
-    src: './assets/recuerdo-04.webp',
-    alt: 'Familia comparte pastel alrededor de una mesa al aire libre',
-    title: 'Una mesa llena de nosotros',
-    label: 'JUNTOS',
   },
 ];
 
