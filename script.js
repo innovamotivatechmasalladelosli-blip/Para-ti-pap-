@@ -2,25 +2,25 @@ const slides = [
   {
     src: './assets/album-01.jpg',
     alt: 'Papá comparte un momento divertido en un restaurante',
-    title: 'Una sonrisa que contagia',
+    title: 'Cuando mi hermana y yo estábamos en línea en la secundaria, que de cierta manera puede ser raro y así, tú siempre de alguna manera estuviste ahí con nosotros ♡',
     label: 'ASÍ ERES TÚ',
   },
   {
     src: './assets/album-02.jpg',
     alt: 'Papá posa junto a su hijo en una ceremonia de graduación',
-    title: 'Un orgullo compartido',
+    title: 'Siempre estás en todos mis logros.',
     label: 'ORGULLO',
   },
   {
     src: './assets/album-03.jpg',
     alt: 'Papá disfruta una salida al cine con sus hijos',
-    title: 'Una salida en familia',
+    title: 'Siempre estás para nosotros sobre todas las cosas.',
     label: 'EN FAMILIA',
   },
   {
     src: './assets/album-04.jpg',
     alt: 'Papá comparte una celebración familiar alrededor de la mesa',
-    title: 'La alegría de estar juntos',
+    title: 'Para el mejor papá, feliz cumpleaños :3',
     label: 'EN CASA',
   },
 ];
