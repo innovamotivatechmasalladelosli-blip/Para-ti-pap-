@@ -26,6 +26,13 @@ const slides = [
 ];
 
 const carousel = document.querySelector('#memory-carousel');
+const heroVideo = document.querySelector('#hero-video');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (heroVideo && !reduceMotion.matches) {
+  const startHeroVideo = () => heroVideo.play().catch(() => {});
+  if (heroVideo.readyState >= 2) startHeroVideo();
+  else heroVideo.addEventListener('loadeddata', startHeroVideo, { once: true });
+}
 const stage = document.querySelector('#carousel-stage');
 const image = document.querySelector('#carousel-image');
 const title = document.querySelector('#carousel-title');

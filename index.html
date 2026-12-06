@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css?v=album-2026-12-06" />
-    <script src="./script.js?v=album-2026-12-06" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=hero-video-2026-12-06" />
+    <script src="./script.js?v=hero-video-2026-12-06" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -36,7 +36,10 @@
         </div>
         <figure class="hero-photo">
           <div class="hero-art">
-            <img src="./assets/hero.webp" alt="Una mesa cálida preparada para celebrar un cumpleaños" fetchpriority="high" />
+            <img class="hero-still" src="./assets/hero.webp" alt="Escena cálida de una familia reunida para un cumpleaños" fetchpriority="high" />
+            <video class="hero-video" id="hero-video" muted loop playsinline preload="auto" poster="./assets/hero.webp" aria-hidden="true">
+              <source src="./assets/birthday-hero.mp4?v=birthday-animation-1" type="video/mp4" />
+            </video>
             <div class="hero-sparkles" aria-hidden="true"><span class="sparkle sparkle-a">✦</span><span class="sparkle sparkle-b">✧</span><span class="sparkle sparkle-c">✦</span><span class="sparkle sparkle-d">·</span><span class="sparkle sparkle-e">✧</span><span class="sparkle sparkle-f">·</span><span class="sparkle sparkle-g">✦</span></div>
             <p class="hero-image-greeting" aria-hidden="true">Feliz cumpleaños <span>papá</span></p>
           </div>
