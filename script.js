@@ -26,13 +26,6 @@ const slides = [
 ];
 
 const carousel = document.querySelector('#memory-carousel');
-const heroVideo = document.querySelector('#hero-video');
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-if (heroVideo && !reduceMotion.matches) {
-  const startHeroVideo = () => heroVideo.play().catch(() => {});
-  if (heroVideo.readyState >= 2) startHeroVideo();
-  else heroVideo.addEventListener('loadeddata', startHeroVideo, { once: true });
-}
 const stage = document.querySelector('#carousel-stage');
 const image = document.querySelector('#carousel-image');
 const title = document.querySelector('#carousel-title');
@@ -101,3 +94,215 @@ lightbox.addEventListener('click', (event) => {
   if (event.target === lightbox) lightbox.close();
 });
 lightbox.addEventListener('close', () => lightboxImage.removeAttribute('src'));
+
+(() => {
+  const canvas = document.querySelector('#birthday-canvas');
+  if (!canvas) return;
+  const context = canvas.getContext('2d');
+  const lettering = document.createElement('canvas');
+  const letterContext = lettering.getContext('2d', { willReadFrequently: true });
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const colors = ['#fff6df', '#f5d17f', '#e5a766', '#e77e68', '#f7e9c9', '#b8c8a9'];
+  const phrases = ['¡Feliz', 'cumpleaños,', 'papá!'];
+  let width = 0, height = 0, pixelRatio = 1, targets = [], confetti = [];
+  let animationFrame = 0, isVisible = true, startedAt = performance.now();
+  const clamp = (value, min = 0, max = 1) => Math.max(min, Math.min(max, value));
+  const ease = (value) => { const t = clamp(value); return t * t * (3 - 2 * t); };
+  const random = (min, max) => min + Math.random() * (max - min);
+
+  function buildLetterParticles() {
+    lettering.width = Math.ceil(width);
+    lettering.height = Math.ceil(height);
+    letterContext.clearRect(0, 0, lettering.width, lettering.height);
+    const fontSize = Math.max(22, Math.min(46, width * .092, height * .13));
+    const lineHeight = fontSize * 1.17;
+    const firstBaseline = (height - lineHeight * (phrases.length - 1)) / 2 + fontSize * .34;
+    letterContext.font = `700 ${fontSize}px "Playfair Display", Georgia, serif`;
+    letterContext.textAlign = 'center';
+    letterContext.textBaseline = 'middle';
+    letterContext.fillStyle = '#ffffff';
+    phrases.forEach((phrase, index) => letterContext.fillText(phrase, width / 2, firstBaseline + index * lineHeight));
+
+    const pixels = letterContext.getImageData(0, 0, lettering.width, lettering.height).data;
+    targets = [];
+    const step = fontSize < 29 ? 4 : 4;
+    for (let y = 0; y < height; y += step) {
+      for (let x = 0; x < width; x += step) {
+        if (pixels[(y * lettering.width + x) * 4 + 3] > 110) {
+          const line = Math.min(phrases.length - 1, Math.max(0, Math.round((y - firstBaseline) / lineHeight)));
+          targets.push({
+            x, y, line,
+            fromX: random(-width * .2, width * 1.2),
+            fromY: random(-height * .25, height * 1.2),
+            driftX: random(-48, 48), driftY: random(-62, 62),
+            delay: line * 420 + random(0, 220),
+            color: colors[Math.floor(random(0, colors.length))],
+            radius: random(1.1, 2.25),
+          });
+        }
+      }
+    }
+  }
+
+  function resize() {
+    const box = canvas.getBoundingClientRect();
+    width = box.width;
+    height = box.height;
+    if (!width || !height) return;
+    pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    buildLetterParticles();
+    confetti = Array.from({ length: Math.min(100, Math.round(width / 4)) }, () => ({
+      x: random(0, width), y: random(-height, height), speed: random(16, 52),
+      sway: random(6, 25), frequency: random(.7, 1.8), phase: random(0, Math.PI * 2),
+      size: random(3, 7), angle: random(0, Math.PI * 2), spin: random(-1.4, 1.4),
+      color: colors[Math.floor(random(0, colors.length))], shape: Math.random() > .23 ? 'ribbon' : 'dot',
+    }));
+  }
+
+  function drawBalloons(time) {
+    const balloons = [
+      { x: .105, y: .27, r: 16, color: '#e77e68', phase: .2 },
+      { x: .885, y: .36, r: 13, color: '#f5d17f', phase: 2.3 },
+      { x: .13, y: .69, r: 11, color: '#b8c8a9', phase: 4.1 },
+      { x: .86, y: .73, r: 17, color: '#e5a766', phase: 1.2 },
+    ];
+    for (const balloon of balloons) {
+      const bob = Math.sin(time * .85 + balloon.phase) * 5;
+      const x = width * balloon.x + Math.sin(time * .55 + balloon.phase) * 3;
+      const y = height * balloon.y + bob;
+      context.save();
+      context.globalAlpha = .82;
+      context.beginPath();
+      context.moveTo(x, y + balloon.r * .85);
+      context.quadraticCurveTo(x + 6, y + balloon.r * 1.5, x + Math.sin(time + balloon.phase) * 6, y + balloon.r * 2.25);
+      context.strokeStyle = 'rgba(255,246,223,.72)';
+      context.lineWidth = 1;
+      context.stroke();
+      context.beginPath();
+      context.ellipse(x, y, balloon.r * .72, balloon.r, -.12, 0, Math.PI * 2);
+      context.fillStyle = balloon.color;
+      context.fill();
+      context.beginPath();
+      context.ellipse(x - balloon.r * .22, y - balloon.r * .34, balloon.r * .12, balloon.r * .25, -.4, 0, Math.PI * 2);
+      context.fillStyle = 'rgba(255,255,255,.55)';
+      context.fill();
+      context.restore();
+    }
+  }
+
+  function drawConfetti(time) {
+    context.save();
+    for (const piece of confetti) {
+      const y = ((piece.y + time * piece.speed + height + 16) % (height + 32)) - 16;
+      const x = piece.x + Math.sin(time * piece.frequency + piece.phase) * piece.sway;
+      context.save();
+      context.translate(x, y);
+      context.rotate(piece.angle + time * piece.spin);
+      context.globalAlpha = .88;
+      context.fillStyle = piece.color;
+      if (piece.shape === 'dot') {
+        context.beginPath();
+        context.arc(0, 0, piece.size * .42, 0, Math.PI * 2);
+        context.fill();
+      } else {
+        context.fillRect(-piece.size * .52, -piece.size * .22, piece.size * 1.05, piece.size * .45);
+      }
+      context.restore();
+    }
+    context.restore();
+  }
+
+  function drawStaticGreeting() {
+    context.save();
+    context.fillStyle = 'rgba(24,30,27,.34)';
+    context.fillRect(0, 0, width, height);
+    const fontSize = Math.max(22, Math.min(46, width * .092, height * .13));
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    context.font = `700 ${fontSize}px "Playfair Display", Georgia, serif`;
+    context.fillStyle = '#fff6df';
+    context.shadowColor = 'rgba(31,26,18,.75)';
+    context.shadowBlur = 14;
+    phrases.forEach((phrase, index) => context.fillText(phrase, width / 2, height / 2 + (index - 1) * fontSize * 1.17));
+    context.restore();
+  }
+
+  function render(timestamp) {
+    if (!width || !height) return;
+    context.clearRect(0, 0, width, height);
+    if (motionPreference.matches) {
+      drawStaticGreeting();
+      return;
+    }
+    const elapsed = ((timestamp - startedAt) % 7600) / 1000;
+    const time = timestamp / 1000;
+    context.fillStyle = 'rgba(24,30,27,.29)';
+    context.fillRect(0, 0, width, height);
+    drawBalloons(time);
+    drawConfetti(time);
+
+    const dissolve = ease((elapsed - 5.35) / .85);
+    context.save();
+    for (const particle of targets) {
+      const progress = ease((elapsed * 1000 - particle.delay) / 820);
+      if (progress <= 0) continue;
+      const x = particle.fromX + (particle.x - particle.fromX) * progress + particle.driftX * dissolve;
+      const y = particle.fromY + (particle.y - particle.fromY) * progress + particle.driftY * dissolve;
+      context.globalAlpha = progress * (1 - dissolve);
+      context.fillStyle = particle.color;
+      context.shadowColor = particle.color;
+      context.shadowBlur = 7;
+      context.beginPath();
+      context.arc(x, y, particle.radius, 0, Math.PI * 2);
+      context.fill();
+    }
+    context.restore();
+
+    if (elapsed > 1.45 && elapsed < 5.35) {
+      const sparkle = (time * 46) % Math.max(width, 1);
+      context.save();
+      context.globalAlpha = .8;
+      context.fillStyle = '#fff6df';
+      context.shadowColor = '#f5d17f';
+      context.shadowBlur = 12;
+      context.beginPath();
+      context.arc(sparkle, height * .5 + Math.sin(time * 2.2) * 18, 2, 0, Math.PI * 2);
+      context.fill();
+      context.restore();
+    }
+  }
+
+  function animate(timestamp) {
+    animationFrame = 0;
+    render(timestamp);
+    if (isVisible && !motionPreference.matches) animationFrame = requestAnimationFrame(animate);
+  }
+
+  function start() {
+    if (motionPreference.matches) { render(performance.now()); return; }
+    if (isVisible && !animationFrame) animationFrame = requestAnimationFrame(animate);
+  }
+
+  function handleMotionChange() {
+    if (motionPreference.matches && animationFrame) cancelAnimationFrame(animationFrame);
+    animationFrame = 0;
+    start();
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  if (document.fonts?.ready) document.fonts.ready.then(resize);
+  motionPreference.addEventListener?.('change', handleMotionChange);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      if (isVisible) start();
+      else if (animationFrame) { cancelAnimationFrame(animationFrame); animationFrame = 0; }
+    });
+    observer.observe(canvas);
+  } else start();
+  if (motionPreference.matches) render(performance.now());
+})();
