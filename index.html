@@ -51,30 +51,38 @@
           <p class="section-aside">Las pequeñas aventuras, las sobremesas largas y el simple gusto de estar juntos.</p>
         </div>
 
-        <div class="gallery-grid">
-          <button class="memory-card memory-card--one" type="button" data-image="/manus-storage/public/async-images/f9yYaPvXQo0VPKO586Hxl1/image-2.webp" data-caption="Aventuras sin prisa" aria-label="Ampliar imagen: Aventuras sin prisa">
-            <span class="image-wrap"><img src="/manus-storage/public/async-images/f9yYaPvXQo0VPKO586Hxl1/image-2.webp" alt="Dos personas recorren juntas un sendero junto al mar" loading="lazy" /><span class="image-zoom" aria-hidden="true">↗</span></span>
-            <span class="card-meta"><span class="card-number">01 / MOMENTOS</span><span class="card-title">Aventuras sin prisa</span></span>
-          </button>
-          <button class="memory-card memory-card--two" type="button" data-image="/manus-storage/public/async-images/f9yYaPvXQo0VPKO586Hxl1/image-3.webp" data-caption="El ingrediente secreto" aria-label="Ampliar imagen: El ingrediente secreto">
-            <span class="image-wrap"><img src="/manus-storage/public/async-images/f9yYaPvXQo0VPKO586Hxl1/image-3.webp" alt="Manos decoran juntas un pastel casero" loading="lazy" /><span class="image-zoom" aria-hidden="true">↗</span></span>
-            <span class="card-meta"><span class="card-number">02 / EN CASA</span><span class="card-title">El ingrediente secreto</span></span>
-          </button>
-          <aside class="quote-card" aria-label="Dedicatoria">
-            <span class="quote-mark" aria-hidden="true">“</span>
-            <p>Las mejores historias siempre empiezan con un «¿te acuerdas?».</p>
-            <span class="quote-credit">— Y todavía nos quedan muchas</span>
-            <span class="quote-flower" aria-hidden="true">✳</span>
-          </aside>
-          <button class="memory-card memory-card--three" type="button" data-image="/manus-storage/public/async-images/f9yYaPvXQo0VPKO586Hxl1/image-4.webp" data-caption="Historias que suenan a hogar" aria-label="Ampliar imagen: Historias que suenan a hogar">
-            <span class="image-wrap"><img src="/manus-storage/public/async-images/f9yYaPvXQo0VPKO586Hxl1/image-4.webp" alt="Una guitarra junto a una ventana soleada" loading="lazy" /><span class="image-zoom" aria-hidden="true">↗</span></span>
-            <span class="card-meta"><span class="card-number">03 / TUS HISTORIAS</span><span class="card-title">Historias que suenan a hogar</span></span>
-          </button>
-          <button class="memory-card memory-card--four" type="button" data-image="/manus-storage/public/async-images/f9yYaPvXQo0VPKO586Hxl1/image-5.webp" data-caption="Una mesa llena de nosotros" aria-label="Ampliar imagen: Una mesa llena de nosotros">
-            <span class="image-wrap"><img src="/manus-storage/public/async-images/f9yYaPvXQo0VPKO586Hxl1/image-5.webp" alt="Familia comparte pastel alrededor de una mesa al aire libre" loading="lazy" /><span class="image-zoom" aria-hidden="true">↗</span></span>
-            <span class="card-meta"><span class="card-number">04 / JUNTOS</span><span class="card-title">Una mesa llena de nosotros</span></span>
-          </button>
-          <div class="gallery-note"><span class="note-star" aria-hidden="true">✳</span><p>Este álbum es tuyo. <br /><span>Cambia las fotos de muestra por sus recuerdos favoritos.</span></p></div>
+        <div class="carousel" id="memory-carousel" aria-roledescription="carrusel" aria-label="Galería de recuerdos">
+          <div class="carousel-stage" id="carousel-stage">
+            <button class="carousel-image-button" type="button" aria-label="Ampliar foto actual">
+              <img class="carousel-image" id="carousel-image" src="/manus-storage/public/async-images/f9yYaPvXQo0VPKO586Hxl1/image-2.webp" alt="Dos personas recorren juntas un sendero junto al mar" />
+            </button>
+            <div class="carousel-shade" aria-hidden="true"></div>
+            <div class="carousel-caption" aria-live="polite" aria-atomic="true">
+              <span class="carousel-kicker" id="carousel-kicker">01 / 04 · MOMENTOS</span>
+              <h3 class="carousel-title" id="carousel-title">Aventuras sin prisa</h3>
+            </div>
+            <button class="carousel-arrow carousel-prev" type="button" aria-label="Foto anterior"><span aria-hidden="true">←</span></button>
+            <button class="carousel-arrow carousel-next" type="button" aria-label="Foto siguiente"><span aria-hidden="true">→</span></button>
+          </div>
+          <div class="carousel-controls">
+            <div class="carousel-dots" role="group" aria-label="Elegir un recuerdo">
+              <button class="carousel-dot is-active" type="button" aria-label="Ir a la foto 1" aria-current="true"></button>
+              <button class="carousel-dot" type="button" aria-label="Ir a la foto 2"></button>
+              <button class="carousel-dot" type="button" aria-label="Ir a la foto 3"></button>
+              <button class="carousel-dot" type="button" aria-label="Ir a la foto 4"></button>
+            </div>
+            <span class="carousel-hint">Desliza o usa las flechas para explorar</span>
+            <span class="carousel-counter" id="carousel-counter">01 <i></i> 04</span>
+          </div>
+          <div class="gallery-footer-notes">
+            <aside class="quote-card" aria-label="Dedicatoria">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <p>Las mejores historias siempre empiezan con un «¿te acuerdas?».</p>
+              <span class="quote-credit">— Y todavía nos quedan muchas</span>
+              <span class="quote-flower" aria-hidden="true">✳</span>
+            </aside>
+            <div class="gallery-note"><span class="note-star" aria-hidden="true">✳</span><p>Este álbum es tuyo.<br /><span>Cambia las fotos de muestra por sus recuerdos favoritos.</span></p></div>
+          </div>
         </div>
       </section>
 
