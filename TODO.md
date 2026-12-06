@@ -5,5 +5,6 @@
 - [x] Carrusel de fotos: permite avanzar y retroceder por las imágenes como en un carrusel, con una presentación sencilla y bonita.
 - [x] Interfaz en español: los textos y controles de la interfaz están en español.
 - [x] Diseño adaptable: la página se adapta a móviles y escritorio.
+- [x] GitHub Pages: la página usa rutas relativas y fotos locales para cargar correctamente desde la subcarpeta del repositorio.
 
-Las imágenes de ambientación originales están en generación asíncrona y sus URLs de almacenamiento ya están integradas; se reemplazarán automáticamente al quedar listas.
+Las fotos incluidas son imágenes de ambientación; no se recibieron fotos familiares para esta tarea.

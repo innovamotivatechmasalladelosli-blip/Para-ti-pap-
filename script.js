@@ -1,24 +1,24 @@
 const slides = [
   {
-    src: '/manus-storage/public/async-images/f9yYaPvXQo0VPKO586Hxl1/image-2.webp',
+    src: './assets/recuerdo-01.webp',
     alt: 'Dos personas recorren juntas un sendero junto al mar',
     title: 'Aventuras sin prisa',
     label: 'MOMENTOS',
   },
   {
-    src: '/manus-storage/public/async-images/f9yYaPvXQo0VPKO586Hxl1/image-3.webp',
+    src: './assets/recuerdo-02.webp',
     alt: 'Manos decoran juntas un pastel casero',
     title: 'El ingrediente secreto',
     label: 'EN CASA',
   },
   {
-    src: '/manus-storage/public/async-images/f9yYaPvXQo0VPKO586Hxl1/image-4.webp',
+    src: './assets/recuerdo-03.webp',
     alt: 'Una guitarra junto a una ventana soleada',
     title: 'Historias que suenan a hogar',
     label: 'TUS HISTORIAS',
   },
   {
-    src: '/manus-storage/public/async-images/f9yYaPvXQo0VPKO586Hxl1/image-5.webp',
+    src: './assets/recuerdo-04.webp',
     alt: 'Familia comparte pastel alrededor de una mesa al aire libre',
     title: 'Una mesa llena de nosotros',
     label: 'JUNTOS',
