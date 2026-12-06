@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css?v=2d-confetti-v2-2026-12-06" />
-    <script src="./script.js?v=2d-confetti-v2-2026-12-06" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=night-cake-v1-2026-12-06" />
+    <script src="./script.js?v=night-cake-v1-2026-12-06" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -36,7 +36,23 @@
         </div>
         <figure class="hero-photo">
           <div class="hero-art">
-            <img class="hero-still" src="./assets/hero.webp" alt="Escena cálida de una familia reunida para un cumpleaños" fetchpriority="high" />
+            <div class="hero-night-sky" role="img" aria-label="Pastel de cumpleaños con velas bajo un cielo nocturno de estrellas">
+              <span class="night-stars" aria-hidden="true"></span>
+              <span class="night-moon" aria-hidden="true"></span>
+              <svg class="birthday-cake" viewBox="0 0 320 230" aria-hidden="true" focusable="false">
+                <ellipse cx="170" cy="207" rx="118" ry="12" fill="#050718" opacity=".72" />
+                <path d="M45 184c0-7 52-13 116-13s116 6 116 13v7c0 8-52 14-116 14S45 199 45 191z" fill="#b68b63" />
+                <path d="M45 184c0-7 52-13 116-13s116 6 116 13-52 14-116 14S45 192 45 184z" fill="#ead3aa" />
+                <path d="M77 131h168v48c0 10-38 18-84 18s-84-8-84-18z" fill="#532c3b" />
+                <path d="M77 131c0-8 38-15 84-15s84 7 84 15-38 14-84 14-84-6-84-14z" fill="#71414a" />
+                <path d="M93 98h136v37c0 9-31 15-68 15s-68-6-68-15z" fill="#f4dfc0" />
+                <path d="M93 98c0-7 31-13 68-13s68 6 68 13-31 12-68 12-68-5-68-12z" fill="#fff1d7" />
+                <path d="M111 108c4 10-3 16 5 19 9 3 13-3 12-12m34-6c-2 9 3 13 10 12 7-1 8-8 7-13m22-2c2 8-2 12 4 14 6 2 10-3 9-9" fill="none" stroke="#edc9a0" stroke-width="5" stroke-linecap="round" />
+                <path d="M124 87V56m37 26V49m37 34V57" stroke="#e6bd69" stroke-width="6" stroke-linecap="round" />
+                <path class="candle-flame" d="M124 50c-9-9 0-17 1-23 8 8 11 15 1 23zm37-7c-10-10 0-18 1-25 8 9 11 17 1 25zm37 8c-9-9 0-17 1-23 8 8 11 15 1 23z" fill="#ffc86b" />
+                <circle cx="143" cy="91" r="5" fill="#d58a5c" /><circle cx="176" cy="88" r="4" fill="#bb6c58" />
+              </svg>
+            </div>
             <canvas class="birthday-canvas" id="birthday-canvas" aria-hidden="true"></canvas>
           </div>
           <figcaption><span class="caption-dot"></span> Un día para guardar</figcaption>

@@ -50,11 +50,16 @@ h1 em, h2 em { color: var(--rust); font-weight: 500; }
 .hero-scribble { position: absolute; left: 55%; bottom: -14px; color: var(--rust); font-family: var(--serif); font-size: 20px; font-style: italic; transform: rotate(-8deg); }
 .hero-photo { position: relative; margin: 0; width: 100%; }
 .hero-photo::before { position: absolute; z-index: 0; content: ''; inset: 14px -14px -14px 14px; border: 1px solid rgba(198, 110, 75, .45); }
-.hero-art { position: relative; z-index: 1; overflow: hidden; isolation: isolate; aspect-ratio: 1.24 / 1; background: #39443b; }
-.hero-art::after { position: absolute; z-index: 1; inset: 0; content: ''; pointer-events: none; background: linear-gradient(180deg, rgba(26,36,30,.08), transparent 38%, rgba(26,36,30,.48)); animation: candle-glow 5s ease-in-out infinite alternate; }
-.hero-still { position: absolute; z-index: 0; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-art { position: relative; z-index: 1; overflow: hidden; isolation: isolate; aspect-ratio: 1.24 / 1; background: #080b1c; }
+.hero-night-sky { position: absolute; z-index: 0; inset: 0; overflow: hidden; background: radial-gradient(ellipse at 78% 82%, rgba(223,157,85,.2), transparent 34%), radial-gradient(ellipse at 26% 40%, rgba(33,49,105,.46), transparent 52%), linear-gradient(145deg, #101a38 0%, #090d22 55%, #070819 100%); }
+.night-stars { position: absolute; inset: 0; opacity: .83; background-image: radial-gradient(1px 1px at 7% 13%, #fff2d6 99%, transparent), radial-gradient(1.5px 1.5px at 18% 33%, #f3d797 99%, transparent), radial-gradient(1px 1px at 32% 11%, #fff2d6 99%, transparent), radial-gradient(1px 1px at 47% 24%, #fff2d6 99%, transparent), radial-gradient(1.5px 1.5px at 64% 12%, #f3d797 99%, transparent), radial-gradient(1px 1px at 83% 30%, #fff2d6 99%, transparent), radial-gradient(1px 1px at 93% 16%, #fff2d6 99%, transparent), radial-gradient(1px 1px at 39% 57%, #fff2d6 99%, transparent), radial-gradient(1px 1px at 76% 48%, #fff2d6 99%, transparent), radial-gradient(1.5px 1.5px at 12% 71%, #f3d797 99%, transparent); }
+.night-moon { position: absolute; top: 11%; right: 13%; width: 31px; height: 31px; border-radius: 50%; background: #f4dda9; box-shadow: 8px -5px 0 0 #101a38, 0 0 22px rgba(244,221,169,.24); opacity: .9; }
+.birthday-cake { position: absolute; right: 1%; bottom: 1%; width: min(47%, 235px); height: auto; filter: drop-shadow(0 10px 22px rgba(0,0,0,.32)); }
+.candle-flame { transform-box: fill-box; transform-origin: center bottom; animation: flame-flicker 1.6s ease-in-out infinite alternate; }
+.hero-art::after { position: absolute; z-index: 1; inset: 0; content: ''; pointer-events: none; background: linear-gradient(180deg, rgba(5,8,24,.04), transparent 42%, rgba(5,8,24,.18)); animation: candle-glow 5s ease-in-out infinite alternate; }
 .birthday-canvas { position: absolute; z-index: 2; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
 @keyframes candle-glow { from { opacity: .58; } to { opacity: .9; } }
+@keyframes flame-flicker { from { transform: scale(.92) rotate(-2deg); opacity: .88; } to { transform: scale(1.04) rotate(2deg); opacity: 1; } }
 .hero-photo figcaption { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; padding-top: 13px; color: #757a72; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
 .caption-dot { width: 6px; height: 6px; background: var(--rust); border-radius: 50%; }
 .photo-stamp { position: absolute; z-index: 2; right: -26px; top: 23px; display: flex; width: 83px; height: 83px; align-items: center; justify-content: center; border: 1px solid var(--paper); border-radius: 50%; background: var(--sun); color: var(--forest); font-family: var(--serif); font-size: 13px; line-height: 1.15; text-align: center; transform: rotate(9deg); }
